@@ -8,6 +8,7 @@ export interface IApp {
   zIndex: number;
   position: ControlPosition | undefined;
   fullScreen: boolean;
+  keepAlive?: boolean;
 }
 
 interface appState {
@@ -37,7 +38,12 @@ const initialAppState: appState = {
   allApps: [
     { ...defaultState, name: "Finder" },
     { ...defaultState, name: "ITerm" },
-    { ...defaultState, name: "Code" },
+    {
+      ...defaultState,
+      name: "Code",
+      keepAlive: true,
+      position: { x: -420, y: 48 },
+    },
     { ...defaultState, name: "Memo" },
     { ...defaultState, name: "About Developer", open: true },
     { ...defaultState, name: "Display Setting" },
@@ -92,7 +98,11 @@ export const appStore = create<appState & setAppState>((set) => ({
           .filter((app) => app.open && app.name !== appName)
           .sort((a, b) => b.zIndex - a.zIndex)[0]?.name ?? null,
       allApps: prev.allApps.map((app) =>
-        app.name !== appName ? app : { ...app, ...defaultState }
+        app.name !== appName
+          ? app
+          : app.keepAlive
+          ? { ...app, open: false, hide: false, fullScreen: false }
+          : { ...app, ...defaultState, keepAlive: app.keepAlive }
       ),
     })),
   hideApp: (appName) =>

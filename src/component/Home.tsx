@@ -54,16 +54,17 @@ export default function Home() {
       </section>
 
       <section>
-        {allApps.map(
-          (app, i) =>
-            app.open && (
-              <AppRenderer
-                key={app.name}
-                app={app}
-                ref={(el: HTMLDivElement) => (appRef.current[i] = el)}
-              />
-            )
-        )}
+        {allApps.map((app, i) => {
+          if (!app.open && !app.keepAlive) return null;
+
+          return (
+            <AppRenderer
+              key={app.name}
+              app={!app.open && app.keepAlive ? { ...app, hide: true } : app}
+              ref={(el: HTMLDivElement) => (appRef.current[i] = el)}
+            />
+          );
+        })}
       </section>
 
       <section className="absolute h-18 bottom-1" ref={dockRef}>

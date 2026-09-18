@@ -1,36 +1,24 @@
-import { useState, memo } from "react";
-// components
-import CircularProgress from "@component/UI/progress/CircularProgress";
-import ErrorIcon from "/public/icon/ErrorIcon.svg";
+import { memo } from "react";
+// store
+import { cursorStore } from "@store/cursorStore";
 
 interface IframeProps {
   src: string;
 }
 
 function Iframe({ src }: IframeProps) {
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const isDragging = cursorStore((state) => state.isDragging);
 
   return (
-    <div className="w-full h-full">
-      {loading && !error && <CircularProgress fullScreen />}
-      {error && (
-        <div className="flex flex-col w-full h-full justify-center items-center text-gray-300 bold">
-          <ErrorIcon />
-          <span className="mt-3">Network Error</span>
-        </div>
-      )}
-
-      <iframe
-        className={`w-full h-full rounded-b-xl pointer-events-none ${
-          loading || error ? "invisible" : ""
-        }`}
-        src={src}
-        onLoad={() => setLoading(false)}
-        onError={() => setError(true)}
-        title="iframe"
-      />
-    </div>
+    <iframe
+      className={`w-full h-full rounded-b-xl border-0 ${
+        isDragging ? "pointer-events-none" : ""
+      }`}
+      src={src}
+      title="VS Code"
+      loading="eager"
+      allow="accelerometer; camera; encrypted-media; geolocation; gyroscope; microphone; midi; clipboard-read; clipboard-write"
+    />
   );
 }
 
