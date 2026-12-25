@@ -21,7 +21,8 @@ import StatusBar from "./StatusBar";
 
 function ITerm() {
   const { openApp, closeApp } = appStore();
-  const { fs, logs, cwd, history, execute, clear, reset } = terminalStore();
+  const { fs, logs, cwd, history, execute, clear, endSession, reset } =
+    terminalStore();
 
   const [now, setNow] = useState("");
   // Tab 자동완성 후보 목록
@@ -45,6 +46,9 @@ function ITerm() {
   useEffect(() => {
     focus();
   }, []);
+
+  // 터미널을 껐다 켜면 처음부터 시작
+  useEffect(() => endSession, [endSession]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -142,23 +146,23 @@ function ITerm() {
     >
       <StatusBar />
 
-      {logs.map((log, i) => (
-        <div key={`${log.time}-${i}`}>
+      {logs.map((log) => (
+        <div key={log.id}>
           <CommandLine time={log.time} cwd={log.cwd}>
             <span className="whitespace-pre-wrap">{log.command}</span>
           </CommandLine>
 
-          {log.output.map((output, j) =>
+          {log.output.map((output) =>
             output.type === "ls" ? (
               <LsOutput
-                key={j}
+                key={output.id}
                 entries={output.entries}
                 long={output.long}
                 one={output.one}
               />
             ) : (
               <div
-                key={j}
+                key={output.id}
                 className="text-sm text-gray-300 whitespace-pre-wrap break-all"
               >
                 {output.text}

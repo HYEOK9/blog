@@ -9,7 +9,9 @@ interface LsOutputProps {
 }
 
 // 한글 등 전각 문자는 두 칸으로 계산
-const textWidth = (text: string) => text.replace(/[^\x00-\xff]/g, "00").length;
+const textWidth = (text: string) =>
+  text.replace(/[\u1100-\u11ff\u3000-\u9fff\uac00-\ud7a3\uff00-\uff60]/g, "00")
+    .length;
 
 function LsOutput({ entries, long, one }: LsOutputProps) {
   const ref = useRef<HTMLDivElement>(null);
