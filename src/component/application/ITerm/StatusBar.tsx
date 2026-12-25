@@ -15,7 +15,7 @@ export default function StatusBar() {
   }, []);
 
   return (
-    <div className="flex sticky top-0 pt-1 bg-black usage">
+    <div className="flex sticky top-0 z-10 bg-black usage">
       <div className="flex items-center w-1/2">
         <CPUIcon />
         <span className="text-sm text-emerald-200 mx-2.5">{cpuUsage}%</span>
